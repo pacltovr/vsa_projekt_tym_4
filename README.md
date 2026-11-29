@@ -33,7 +33,7 @@ The game is distributed as a ZIP file published under
 To create the package:
 
     make
-    zip -r expecto-compilum.zip game game.exe docs/playerguide.md
+    zip -r expecto-compilum.zip game game.exe docs/guide.md
 
 Then upload the ZIP to a new release on GitHub (Releases → Create a new release).
 Players just download the ZIP, unpack it and run the game – no compiler needed.
