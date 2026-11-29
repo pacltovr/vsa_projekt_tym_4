@@ -1,9 +1,21 @@
-# Testy
+# Tests
 
-Každý test je textový soubor s příkazy (např. pohyb.txt)
-a k němu soubor s očekávaným výstupem (pohyb.ocekavane).
+Each test is a text file with player commands (e.g. `movement.txt`)
+and a matching file with the expected output (`movement.expected`).
 
-Test spustí hru s příkazy a porovná výstup:
-./hra < tests/pohyb.txt | diff - tests/pohyb.ocekavane
+The test runs the game with the commands and compares the output:
 
-Když se výstup liší, test neprošel. Všechny testy pustí: make test
+    ./game < tests/movement.txt | diff - tests/movement.expected
+
+If there is no difference, the test passed. Run all tests with:
+
+    make test
+
+## Planned tests
+| Test | What it checks |
+|---|---|
+| movement | moving between rooms and back, walking into a wall |
+| parser | upper case, synonyms (`n` / `north` / `go north`), ignoring "the", unknown commands |
+| items | take, drop, inventory |
+| obstacles | dark corridor without candle, ghost, frozen door, locked dungeon |
+| save | save and load restore the same position and items |
