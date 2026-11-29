@@ -87,6 +87,7 @@ extern Item items[ITEM_COUNT];
 Command parse(char *line);                              /* Klára  – parser.c    */
 bool    go(GameState *s, Direction d);                  /* Róza   – map.c       */
 void    describe_room(const GameState *s);              /* Róza   – map.c       */
+void    show_room_items(const GameState *s);            /* Andriy – inventory.c */
 void    take(GameState *s, int item);                   /* Andriy – inventory.c */
 void    drop(GameState *s, int item);                   /* Andriy – inventory.c */
 void    show_inventory(void);                           /* Andriy – inventory.c */
