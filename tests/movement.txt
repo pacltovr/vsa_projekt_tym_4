@@ -1,0 +1,6 @@
+look
+go north
+south
+w
+xyz
+quit
