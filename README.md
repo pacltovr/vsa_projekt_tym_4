@@ -22,8 +22,21 @@ the expected result. See [tests/README.md](tests/README.md).
 - Player guide: [docs/guide.md](docs/guide.md)
 
 ## Distribution
-A ready-to-play package (binary + player guide in a ZIP file) will be
-published under **Releases**.
+The game is distributed as a ZIP file published under
+[Releases](../../releases). The package contains:
+
+    expecto-compilum/
+    ├── game            compiled game (Linux)
+    ├── game.exe        compiled game (Windows)
+    └── guide.md        player guide
+
+To create the package:
+
+    make
+    zip -r expecto-compilum.zip game game.exe docs/playerguide.md
+
+Then upload the ZIP to a new release on GitHub (Releases → Create a new release).
+Players just download the ZIP, unpack it and run the game – no compiler needed.
 
 ## Project Structure
     src/      source code (game.h + one .c file per part)
