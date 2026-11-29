@@ -24,6 +24,7 @@ missing the right item.
 |---|---|
 | `go north` / `north` / `n` | move in a direction (north, south, east, west, up, down) |
 | `look` | describe the current room again |
+| `help` | show the list of commands |
 | `take <item>` | pick up an item, e.g. `take wand` |
 | `drop <item>` | put an item down |
 | `inventory` / `i` | list what you are carrying |
