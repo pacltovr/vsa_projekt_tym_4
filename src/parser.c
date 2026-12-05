@@ -24,7 +24,7 @@ static int find_target(const char *w) {
     if (!strcmp(w, "ghost"))  return OBST_GHOST;
     if (!strcmp(w, "stairs")) return OBST_MOVING_STAIRS;
     if (!strcmp(w, "door"))   return OBST_NONE; /* zmrzlé i zamčené, vybere use() podle předmětu */
-    return find_item(w);
+    return -1;
 }
 
 Command parse(char *line) {
@@ -45,7 +45,7 @@ Command parse(char *line) {
     if (n == 0) return cmd;
 
     /* akce podle prvního slova */
-    /    const char *w0 = words[0];
+    const char *w0 = words[0];
 
     /* samotný směr: "n", "north", ... */
     int dir = find_direction(w0);
@@ -88,3 +88,4 @@ Command parse(char *line) {
     }
 
     return cmd;
+}
