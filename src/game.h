@@ -61,7 +61,7 @@ typedef struct {
 /* ---------- Parser output ---------- */
 typedef enum {
     ACT_UNKNOWN, ACT_GO, ACT_LOOK, ACT_TAKE, ACT_DROP,
-    ACT_INVENTORY, ACT_USE, ACT_HELP,
+    ACT_INVENTORY, ACT_USE, ACT_HELP, ACT_EXAMINE,
     ACT_SAVE, ACT_LOAD, ACT_QUIT
 } Action;
 
@@ -93,6 +93,7 @@ void    take(GameState *s, int item);                   /* Andriy – inventory.
 void    drop(GameState *s, int item);                   /* Andriy – inventory.c */
 void    show_inventory(void);                           /* Andriy – inventory.c */
 void    use(GameState *s, int item, int target);        /* Andriy – inventory.c */
+void    examine(const GameState *s, int item);          /* Andriy – inventory.c */
 bool    save_game(const GameState *s, const char *f);   /* Yeva   – save.c      */
 bool    load_game(GameState *s, const char *f);         /* Yeva   – save.c      */
 void    show_help(void);                                /* Klára  – help.c      */
