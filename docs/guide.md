@@ -30,6 +30,7 @@ missing the right item.
 | `inventory` / `i` | list what you are carrying |
 | `use <item>` | use an item, e.g. `use candle` |
 | `use <item> on <target>` | use an item on something, e.g. `use wand on ghost` |
+| `examine <item>` | look closely at an item, e.g. `examine book` |
 | `save` / `load` | save or load your progress |
 | `quit` | quit the game |
 
