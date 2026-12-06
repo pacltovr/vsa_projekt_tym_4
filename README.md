@@ -46,7 +46,7 @@ Players just download the ZIP, unpack it and run the game – no compiler needed
 ## Team and Responsibilities
 | Member | Part | File |
 |---|---|---|
-| Klára  | Parser – reading and understanding commands   | `src/parser.c` |
+| Klára  | Parser and help – reading and understanding commands | `src/parser.c`, `src/help.c` |
 | Róza   | Map and movement – rooms, exits, obstacles    | `src/map.c` |
 | Andriy | Inventory and items – take, drop, use         | `src/inventory.c` |
 | Yeva   | Save/load and main game loop                  | `src/save.c`, `src/main.c` |
