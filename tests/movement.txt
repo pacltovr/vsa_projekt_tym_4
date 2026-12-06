@@ -1,5 +1,6 @@
 look
 go north
+east
 south
 w
 xyz
