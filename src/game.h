@@ -93,7 +93,6 @@ void    take(GameState *s, int item);                   /* Andriy – inventory.
 void    drop(GameState *s, int item);                   /* Andriy – inventory.c */
 void    show_inventory(void);                           /* Andriy – inventory.c */
 void    use(GameState *s, int item, int target);        /* Andriy – inventory.c */
-void    show_help(void);                                /* Yeva   – main.c      */
 bool    save_game(const GameState *s, const char *f);   /* Yeva   – save.c      */
 bool    load_game(GameState *s, const char *f);         /* Yeva   – save.c      */
 void    show_help(void);                                /* Klára  – help.c      */
