@@ -96,5 +96,6 @@ void    use(GameState *s, int item, int target);        /* Andriy – inventory.
 void    show_help(void);                                /* Yeva   – main.c      */
 bool    save_game(const GameState *s, const char *f);   /* Yeva   – save.c      */
 bool    load_game(GameState *s, const char *f);         /* Yeva   – save.c      */
+void    show_help(void);                                /* Klára  – help.c      */
 
 #endif
