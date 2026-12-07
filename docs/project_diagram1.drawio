@@ -1,0 +1,145 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="project" name="Game architecture">
+    <mxGraphModel dx="1338" dy="1281" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2100" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="main" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" value="«client / planned»&lt;br&gt;main.c (Yeva)" vertex="1">
+          <mxGeometry height="190" width="560" x="760" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="main-0" parent="main" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="GameState s = {0};&lt;br&gt;loop until s.won or ACT_QUIT:&lt;br&gt;  read line, Command c = parse(line)&lt;br&gt;  switch (c.action):&lt;br&gt;    ACT_GO -&amp;gt; go()   ACT_LOOK -&amp;gt; describe_room()&lt;br&gt;    ACT_TAKE/DROP/USE/EXAMINE -&amp;gt; inventory.c&lt;br&gt;    ACT_INVENTORY -&amp;gt; show_inventory()&lt;br&gt;    ACT_HELP -&amp;gt; show_help()&lt;br&gt;    ACT_SAVE/LOAD -&amp;gt; save_game / load_game&lt;div&gt;ACT_UNKNOWN -&amp;gt; error message&lt;div&gt;Update moves and score&lt;/div&gt;&lt;div&gt;Check save/load result&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="560" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="help" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" value="«module / planned»&lt;br&gt;help.c (Klára)" vertex="1">
+          <mxGeometry height="74" width="400" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="help-0" parent="help" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="void show_help(void);" vertex="1">
+          <mxGeometry height="34" width="400" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="parser" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="«module»&lt;br&gt;parser.c (Klára)" vertex="1">
+          <mxGeometry height="180" width="400" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="parser-0" parent="parser" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="Command parse(char *line);" vertex="1">
+          <mxGeometry height="34" width="400" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="parser-1" parent="parser" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="400" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="parser-2" parent="parser" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;fontColor=#666666;" value="static int find_item(const char *word);&lt;br&gt;static int find_direction(const char *w);&lt;br&gt;static int find_target(const char *w);" vertex="1">
+          <mxGeometry height="64" width="400" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="parser-3" parent="parser" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="uses items[].name for lookup" vertex="1">
+          <mxGeometry height="34" width="400" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="map" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="«module»&lt;br&gt;map.c (Róza)" vertex="1">
+          <mxGeometry height="146" width="420" x="520" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="map-0" parent="map" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="Room rooms[ROOM_COUNT];&lt;br&gt;bool go(GameState *s, Direction d);&lt;br&gt;void describe_room(const GameState *s);" vertex="1">
+          <mxGeometry height="64" width="420" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="map-1" parent="map" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;dashed=1;" value="" vertex="1">
+          <mxGeometry height="8" width="420" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="map-2" parent="map" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;fontColor=#666666;" value="static const char *blocked_message[OBST_COUNT];" vertex="1">
+          <mxGeometry height="34" width="420" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="inv" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="«module»&lt;br&gt;inventory.c (Andriy)" vertex="1">
+          <mxGeometry height="300" width="460" x="1060" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-0" parent="inv" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="#define MAX_CARRIED 5&lt;br&gt;#define USED_UP -2&lt;br&gt;Item items[ITEM_COUNT];" vertex="1">
+          <mxGeometry height="64" width="460" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-1" parent="inv" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="460" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-2" parent="inv" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="void take(GameState *s, int item);&lt;br&gt;void drop(GameState *s, int item);&lt;br&gt;void examine(const GameState *s, int item);&lt;br&gt;void use(GameState *s, int item, int target);&lt;br&gt;void show_inventory(void);&lt;br&gt;void show_room_items(const GameState *s);" vertex="1">
+          <mxGeometry height="110" width="460" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-3" parent="inv" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;dashed=1;" value="" vertex="1">
+          <mxGeometry height="8" width="460" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="inv-4" parent="inv" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;fontColor=#666666;" value="static int is_valid(int item);&lt;br&gt;static int is_carried(int item);&lt;br&gt;static int carried_count(void);&lt;br&gt;static int obstacle_here(const GameState *s, Obstacle o);" vertex="1">
+          <mxGeometry height="70" width="460" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="save" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" value="«module / planned»&lt;br&gt;save.c (Yeva)" vertex="1">
+          <mxGeometry height="190" width="390" x="1640" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="save-0" parent="save" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="bool save_game(const GameState *s, const char *f);&lt;br&gt;bool load_game(GameState *s, const char *f);" vertex="1">
+          <mxGeometry height="48" width="390" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="save-1" parent="save" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;dashed=1;" value="" vertex="1">
+          <mxGeometry height="8" width="390" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="save-2" parent="save" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;fontColor=#666666;" value="&lt;div&gt;Save/load all GameState fields&lt;/div&gt;&lt;div&gt;Save/load items[i].location&lt;/div&gt;&lt;div&gt;Validate file format and values&lt;/div&gt;&lt;div&gt;Handle file read/write errors&lt;/div&gt;&lt;div&gt;Return false on failure&lt;/div&gt;&lt;div&gt;Keep current state if loading fails&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="390" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="cmd" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="«struct» Command (game.h)" vertex="1">
+          <mxGeometry height="110" width="400" x="40" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="cmd-0" parent="cmd" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="Action action;&lt;br&gt;Direction direction;  // for ACT_GO&lt;br&gt;int item;    // ItemId, -1 = none&lt;br&gt;int target;  // Obstacle, -1 = none" vertex="1">
+          <mxGeometry height="70" width="400" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="room" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="«struct» Room / Exit (game.h)" vertex="1">
+          <mxGeometry height="110" width="420" x="520" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="room-0" parent="room" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="const char *name;&lt;br&gt;const char *description;&lt;br&gt;Exit exits[DIR_COUNT];&lt;br&gt;// Exit: int to; Obstacle blocked_by;" vertex="1">
+          <mxGeometry height="70" width="420" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="item" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="«struct» Item (game.h)" vertex="1">
+          <mxGeometry height="94" width="460" x="1060" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="item-0" parent="item" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="const char *name;&lt;br&gt;const char *description;&lt;br&gt;int location; // room | -1 carried | -2 used up" vertex="1">
+          <mxGeometry height="54" width="460" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="state" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="«struct» GameState (game.h)" vertex="1">
+          <mxGeometry height="128" width="400" x="1640" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="state-0" parent="state" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Courier New;fontSize=11;" value="int position;&lt;br&gt;bool cleared[OBST_COUNT];&lt;br&gt;bool candle_lit;&lt;br&gt;int moves;&lt;div&gt;int score;&lt;br&gt;bool won;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="400" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="enums" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=11;fillColor=#ffffff;strokeColor=#999999;" value="Enums (game.h)&lt;br&gt;• Direction: NORTH SOUTH EAST WEST UP DOWN&lt;br&gt;• RoomId: BEDROOM, COMMON_ROOM, DARK_CORRIDOR, LIBRARY, GHOST_HALL, POTIONS_CLASS, MOVING_STAIRS, TOWER_DOOR, ASTRONOMY_TOWER, DUNGEON&lt;br&gt;• ItemId: WAND, CANDLE, SCROLL, BOOK, POTION, KEY, CUP&lt;br&gt;• Obstacle: NONE, DARKNESS (candle), GHOST (wand + scroll), MOVING_STAIRS (book), FROZEN_DOOR (potion), LOCKED_DOOR (key)&lt;br&gt;• Action: UNKNOWN GO LOOK TAKE DROP INVENTORY USE HELP EXAMINE SAVE LOAD QUIT" vertex="1">
+          <mxGeometry height="140" width="1000" x="40" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="conv" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=11;fillColor=#ffffff;strokeColor=#999999;" value="Conventions and status&lt;br&gt;• Exits hold blocked_by; go() lets the player pass only if s-&gt;cleared[blocked_by]&lt;br&gt;• use() clears an obstacle found on an exit of the current room (target is ignored)&lt;br&gt;• Item location = room id | IN_INVENTORY (-1) | USED_UP (-2); carry limit 5; take(ITEM_CUP) sets s-&gt;won&lt;br&gt;• Green = implemented, grey dashed = planned (declared in game.h, file not written yet)&lt;br&gt;• TODO: parser needs &quot;examine&quot;; describe_room must call show_room_items" vertex="1">
+          <mxGeometry height="140" width="960" x="1080" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endSize=10;exitX=0.1;exitY=1;entryX=0.5;entryY=0;" target="parser" value="parse()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endSize=10;exitX=0.35;exitY=1;entryX=0.5;entryY=0;" target="map" value="go() / describe_room()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endSize=10;exitX=0.7;exitY=1;entryX=0.5;entryY=0;" target="inv" value="take / drop / use / examine / show_inventory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endSize=10;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="save" value="save_game / load_game">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endSize=10;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="help" value="show_help()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" edge="1" parent="1" source="map" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.12;" target="inv" value="show_room_items()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" edge="1" parent="1" source="parser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cmd" value="returns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" edge="1" parent="1" source="map" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="room" value="rooms[ROOM_COUNT]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" edge="1" parent="1" source="inv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="item" value="items[ITEM_COUNT]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" edge="1" parent="1" source="inv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endSize=10;exitX=0.9;exitY=1;entryX=0.3;entryY=0;" target="state" value="modifies cleared, candle_lit, won">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" edge="1" parent="1" source="inv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endSize=10;exitX=0.1;exitY=1;entryX=0.85;entryY=0;" target="room" value="reads exits[].blocked_by">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d6" edge="1" parent="1" source="save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endSize=10;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="state" value="saves / loads">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
